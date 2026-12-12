@@ -1,2 +1,0 @@
-# Fretboard-Trainer
-Fretboard Trainer
