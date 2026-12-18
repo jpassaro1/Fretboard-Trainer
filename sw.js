@@ -1,6 +1,6 @@
 // Offline cache. Bump VERSION whenever you upload a new version.
-const VERSION='fretboard-studio-v32';
-const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./studio.css','./studio-hero.webp','./studio-collection.webp'];
+const VERSION='fretboard-studio-v33';
+const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./studio.css?v=33','./studio-plus.js?v=33','./studio-hero.webp','./studio-collection.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION&&k.startsWith('fretboard-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

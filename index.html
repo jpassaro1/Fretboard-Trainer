@@ -426,7 +426,7 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
 .gdcard>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.gdcard b{font:700 21px "Barlow Condensed",sans-serif}.gdcard small{color:var(--mute);font-size:12px}
 .gdcard p{margin:4px 0}.gdcard ul{margin:4px 0 8px;padding-left:20px;font-size:14px}.gdcard ul li{margin:2px 0}
 </style>
-<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="studio.css?v=33">
 </head>
 <body class="m-name" data-stage="studio">
 <div class="wrap">
@@ -699,9 +699,9 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
       <div class="seg"><button class="btn" id="bcopy">Copy my progress</button><button class="btn" id="brest">Restore from backup</button></div>
       <textarea id="btext" rows="3" placeholder="Paste a backup here, then tap Restore" aria-label="Backup text"></textarea>
       <div id="bmsg" class="note" aria-live="polite"></div></div></div>
-    <div class="row"><span>Progress</span><div><button class="btn warn" id="reset">Reset my progress</button></div></div>
+    <div class="row"><span>Progress</span><div><button class="btn warn" id="reset">Reset note mastery</button></div></div>
     <details class="studio-feature-notes"><summary>All feature notes</summary><p class="note">Lessons: a 6-level, 35-lesson guitar course. Each step opens the right tool, already set up. Compare: on Map → Scales &amp; arpeggios, add a second scale. Red notes are only in the first scale, blue only in the second, purple in both, with suggested pairs like major + minor pentatonic. Instrument: switch between guitar, ukulele (GCEA, high or low G, or D tuning) and baritone ukulele (DGBE). Guitar-only tools (solos, CAGED, triads, octave shortcuts, call and response) are hidden on ukulele. My tabs: write down riffs by tapping, playing, pasting tab or typing notes from sheet music, then play them back. Scale rules: the whole/half step pattern for every scale and the formula for every chord; the rule also shows above the neck when you pick a scale on the Map. Steps: learn how many half steps apart notes are on neighboring strings, to think about scales vertically. Key finder: paste a song's chords to get its key and the scales to learn. Keep screen awake (on by default) stops your phone from locking while the app is open. Guide: every tool explained; tap "? How this works" on any screen. Chords: changes in time, one-minute changes and strumming patterns. Games → Chord ear: name chord types by sound. Metronome: time signatures, subdivisions and tap tempo. Solos: loop chosen bars and speed up each pass. Tuner: auto, chromatic or one string at a time, with alternate tunings, reference tones and A4 calibration. Games: a 60-second challenge and call and response (the app plays a lick, you play it back). Map → Keys &amp; progressions: the chords in every key with common progressions to loop. Solos: ten original practice solos, easiest first, in any key, with tab, playback, slow-down and backing, plus ten real solos to learn next. Turn your phone sideways for a guitar-style neck; Low E on top shows it the way you see it while playing. Today: a guided 12-minute session that levels up as you improve. Tempo: metronome drills, on your guitar or in the app. Map also has triads and inversions, and backing tracks (drone, chord loop, 12-bar blues) to improvise over. Name it: a dot appears, you pick the note. Find it: you get a note and a string, you tap the fret. Read it: a note appears on the staff, you tap where it's played. Play it: play the note on your real guitar. With Start listening, the app hears it through the microphone (works in the installed iPhone app, not inside Claude). Without the mic, tap Show me to check yourself. Any spot with that exact pitch counts. Chords &amp; scales: name a chord or scale tone, then see every one of those tones on the neck. Explore shows any chord or scale as a map. Map: see your progress, every spot for the notes you pick (with a find-them-all game), any chord or scale across the neck or one position at a time, chords as tab in every position up the neck, and the five CAGED shapes with pentatonic or full-scale notes around them. Slow or wrong answers come up more often. Hear it first plays each note before you answer, to train your ear. The staff shows the real pitch on treble or bass clef. Guitar music is written an octave higher than it sounds, so switch the staff to Guitar to read it like guitar sheet music. On a keyboard, press A–G to answer and Enter for the next question.</p></details>
-    <p class="note">Studio edition preview · based on version 27</p>
+    <p class="note">Studio edition 2.1 · based on version 27</p>
   </details>
   </main>
 </div>
@@ -713,6 +713,7 @@ body.m-key #neckwrap,body.m-key #staff,body.m-key #hear,body.m-guide #neckwrap,b
   <button data-studio-page="progress"><span aria-hidden="true">▥</span>Progress</button>
 </div></nav>
 
+<script src="studio-plus.js?v=33"></script>
 <script>
 {
 const OPEN=[40,45,50,55,59,64], SN=['Low E','A','D','G','B','High E'], SL=['E','A','D','G','B','e'], TUNINGS=[];
@@ -956,14 +957,16 @@ function draw(){
   const R=(a1,a2,c1,c2)=>{const[x1,y1]=P(a1,c1),[x2,y2]=P(a2,c2);return `x="${Math.min(x1,x2)}" y="${Math.min(y1,y2)}" width="${Math.abs(x2-x1)}" height="${Math.abs(y2-y1)}"`};
   const L=(a1,c1,a2,c2)=>{const[x1,y1]=P(a1,c1),[x2,y2]=P(a2,c2);return `x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"`};
   const top=p1-12,bot=C-p2+12;
-  let h=`<defs><linearGradient id="wood" x1="0" y1="0" x2="${vert?1:0}" y2="${vert?0:1}"><stop offset="0" stop-color="#4a2c1d"/><stop offset=".5" stop-color="#3a2216"/><stop offset="1" stop-color="#2b170e"/></linearGradient></defs>`;
+  const skin=StudioPlus.skin(isGtr()),colors=StudioPlus.woods[skin.wood]||StudioPlus.woods.rosewood;
+  svg.dataset.wood=skin.wood;
+  let h=`<defs><linearGradient id="wood" x1="0" y1="0" x2="${vert?1:0}" y2="${vert?0:1}"><stop offset="0" stop-color="${colors[0]}"/><stop offset=".5" stop-color="${colors[1]}"/><stop offset="1" stop-color="${colors[2]}"/></linearGradient></defs>`;
   h+=`<rect ${R(nut,end,top,bot)} rx="4" fill="url(#wood)"/>`;
   h+=`<rect ${R(nut,end,bot-3,bot)} fill="#000" opacity=".25"/>`;
   for(const m of MARK){if(m>N)continue;
     const cs2=m===12?[p1+NSm*0.3*cs,p1+NSm*0.7*cs]:[(p1+C-p2)/2];
-    for(const c of cs2){const[x,y]=P(ca(m),c);h+=`<circle cx="${x}" cy="${y}" r="6" fill="#e9e0cd" opacity=".8"/>`}
+    for(const c of cs2){const[x,y]=P(ca(m),c);h+=StudioPlus.marker(x,y,skin.inlay,colors[3],vert,m===12)}
     const[x,y]=P(ca(m),vert?C-10:C-p2+24);h+=`<text class="fn" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle">${m}</text>`}
-  for(let f=1;f<=N;f++)h+=`<line ${L(w(f),top,w(f),bot)} stroke="#cfc8bd" stroke-width="3"/>`;
+  for(let f=1;f<=N;f++)h+=`<line ${L(w(f),top,w(f),bot)} stroke="${skin.wood==='maple'?'#70604a':'#cfc8bd'}" stroke-width="3"/>`;
   for(const b of bands){const a1=b.f1===0?a0:w(b.f1-1),a2=w(Math.max(b.f2,1));
     if(b.lane!==undefined){const c0=9+b.lane*17;
       h+=`<rect class="band solid ${b.c}" ${R(a1+2,a2-2,c0,c0+6)} rx="3"/>`;
@@ -974,7 +977,7 @@ function draw(){
   const play=['name','find','read','guitar'].includes(S.mode)||(S.mode==='games'&&S.gm.g==='sixty'),sw=IN().sw;
   for(let s=0;s<OPEN.length;s++){
     const dim=(play&&!S.str[s])||(S.mode==='find'&&Q&&s!==Q.s)||(S.mode==='steps'&&SP.q&&SP.q.sub==='go'&&!SP.q.done&&s!==SP.q.s2&&s!==SP.q.s)||(S.mode==='guitar'&&GQ&&GQ.t==='string'&&s!==GQ.s)||(S.mode==='tempo'&&S.tp.task==='strings'&&TP.tgt&&s!==TP.tgt.s)||(S.mode==='games'&&S.gm.g==='sixty'&&S.gm.task==='find'&&GM.Q&&s!==GM.Q.s)||(S.mode==='map'&&S.mp.show==='triads'&&(s<S.mp.ts||s>S.mp.ts+2));
-    h+=`<line ${L(a0,cc(s),end,cc(s))} stroke="${S.inst==='uke'?'#efe7d6':s<IN().wound?'#caa66c':'#e4e4e4'}" stroke-width="${sw[s]}" opacity="${dim?.25:1}"/>`;
+    h+=`<line ${L(a0,cc(s),end,cc(s))} stroke="${skin.wood==='maple'?'#675c4c':S.inst==='uke'?'#efe7d6':s<IN().wound?'#caa66c':'#e4e4e4'}" stroke-width="${sw[s]}" opacity="${dim?.25:1}"/>`;
     const[x,y]=P(2,cc(s));
     if(vert)h+=`<text class="fn" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="hanging">${SL[s]}</text>`;
   }
@@ -1055,10 +1058,10 @@ function renderTop(){
 function render(){renderTop();draw();staffDraw();if(typeof ruStrip==='function')ruStrip();if(typeof songSync==='function')songSync()}
 
 function ensureVisible(){
-  if(S.mode!=='name')return;
+  if(S.mode!=='name'||document.body.dataset.stage!=='work')return;
   const el=document.querySelector('#neck .dot');if(!el)return;
   const r=el.getBoundingClientRect(),tb=$('q').closest('.bar').getBoundingClientRect().bottom;
-  const kb=innerWidth<=600?$('keys').getBoundingClientRect().height:0,bb=innerHeight-kb;
+  const kb=innerWidth<=600?$('keys').getBoundingClientRect().height:0,navH=document.querySelector('.studio-bottom').getBoundingClientRect().height,bb=innerHeight-kb-navH;
   if(r.top<tb+8||r.bottom>bb-8){
     const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
     scrollBy({top:r.top+r.height/2-(tb+bb)/2,behavior:rm?'auto':'smooth'})}
@@ -1074,7 +1077,7 @@ function next(){
 
 function upd(k,ok,ms){
   const st=ST[k]||{n:0,ok:0,t:0};
-  st.n++;if(ok)st.ok++;st.t=st.n===1?ms:st.t*0.7+ms*0.3;ST[k]=st;save(STK(),ST);
+  st.n++;if(ok)st.ok++;st.t=st.n===1?ms:st.t*0.7+ms*0.3;ST[k]=st;save(STK(),ST);StudioPlus.logAnswer(ok);
 }
 function record(s,f,ok,ms){
   ms=Math.min(ms,10000);upd(key(s,f),ok,ms);
@@ -1801,7 +1804,7 @@ $('neck').addEventListener('click',e=>{
 });
 $('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(S.mode==='games')gmName(+b.dataset.pc,b);else if(S.mode==='theory')answerTh(+b.dataset.pc,b);else if(S.mode==='tempo')tpAnswer(+b.dataset.pc,b);else answerName(+b.dataset.pc,b)});
-document.addEventListener('keydown',e=>{if(document.body.dataset.stage!=='work')return;
+document.addEventListener('keydown',e=>{if(document.body.dataset.stage!=='work'||StudioPlus.hasDialog())return;
   if(e.metaKey||e.ctrlKey||e.altKey||/^(SELECT|INPUT|BUTTON|TEXTAREA)$/.test(document.activeElement?.tagName||''))return;
   const quiz=S.mode==='theory'&&S.th.sub==='quiz';
   if(quiz&&e.key==='Enter'&&!$('next').hidden){nextTh();return}
@@ -2495,7 +2498,7 @@ function earPlay(){if(!EAR.q||!audioOn())return;const r=48+EAR.root,iv=TT(EAR.q)
   pluckAt(r-12,t,0.3);iv.forEach((x,i)=>pluckAt(r+x,t+0.03*i,0.22));iv.forEach((x,i)=>pluckAt(r+x,t+1.1,0.18));pluckAt(r-12,t+1.1,0.22)}
 function earNew(){const pool=EARLV[GB.earLvl];let q;do{q=pool[Math.floor(Math.random()*pool.length)]}while(pool.length>1&&q===EAR.q&&Math.random()<0.6);
   EAR={q,root:Math.floor(Math.random()*12),ans:false};earPlay();renderEar()}
-function earAnswer(q){if(!EAR.q||EAR.ans)return;EAR.ans=true;const ok=q===EAR.q;
+function earAnswer(q){if(!EAR.q||EAR.ans)return;EAR.ans=true;const ok=q===EAR.q;StudioPlus.logAnswer(ok);
   if(ok){GB.earStreak=(GB.earStreak||0)+1;let up='';if(GB.earStreak>=6&&GB.earLvl<EARLV.length-1){GB.earLvl++;GB.earStreak=0;up=` Level up! New: ${EARLV[GB.earLvl].filter(x=>!EARLV[GB.earLvl-1].includes(x)).map(x=>EARNAME[x]).join(', ')}.`}
     feedback(true,`Yes: ${nm(EAR.root)} ${EARNAME[EAR.q].toLowerCase()} (${EARHINT[EAR.q]}).`+up)}
   else{GB.earStreak=0;feedback(false,`That was ${nm(EAR.root)} ${EARNAME[EAR.q].toLowerCase()} (${EARHINT[EAR.q]}), not ${EARNAME[q].toLowerCase()}. Listen again.`);earPlay()}
@@ -2792,7 +2795,7 @@ function spNew(){
 function spRule(q){const lo=Math.min(q.s,q.s2),fl=q.s<q.s2?q.f1:q.f2,fh=q.s<q.s2?q.f2:q.f1,df=fh-fl,gb=lo===3;
   return `${SL[lo]} to ${SL[lo+1]} strings are ${spGap(lo)} half steps apart`+(df===0?', same fret.':`. The higher string is ${Math.abs(df)} fret${Math.abs(df)>1?'s':''} ${df>0?'up':'back'}: ${q.g} ${df>0?'+':'−'} ${Math.abs(df)} = ${q.d}.`)}
 function spDone(ok){
-  const q=SP.q;q.done=true;lock=true;SP.n++;if(ok){SP.ok++;SP.streak++;SP.best=Math.max(SP.best,SP.streak);if(SP.best>(S.sp.best||0)){S.sp.best=SP.best;saveSet()}}else SP.streak=0;
+  StudioPlus.logAnswer(ok);const q=SP.q;q.done=true;lock=true;SP.n++;if(ok){SP.ok++;SP.streak++;SP.best=Math.max(SP.best,SP.streak);if(SP.best>(S.sp.best||0)){S.sp.best=SP.best;saveSet()}}else SP.streak=0;
   const a=nm(pcOf(q.s,q.f1)),b=nm(pcOf(q.s2,q.f2));
   dots=[{s:q.s,f:q.f1,c:'ok',l:a},{s:q.s2,f:q.f2,c:ok?'ok':'bad',l:b,pop:1}];
   pluck(OPEN[q.s]+q.f1);setTimeout(()=>pluck(OPEN[q.s2]+q.f2),380);
@@ -3478,13 +3481,13 @@ LANDQ.addEventListener&&LANDQ.addEventListener('change',e=>{draw();if(e.matches)
 addEventListener('resize',()=>{if(LANDQ.matches)draw()});
 let armed=0;
 $('reset').addEventListener('click',e=>{const b=e.currentTarget;
-  if(!armed){armed=setTimeout(()=>{armed=0;b.textContent='Reset my progress'},3000);b.textContent='Tap again to erase all progress';return}
+  if(!armed){armed=setTimeout(()=>{armed=0;b.textContent='Reset note mastery'},3000);b.textContent='Tap again to erase all progress';return}
   clearTimeout(armed);armed=0;ST={};save(STK(),ST);Object.assign(sess,{ok:0,n:0,streak:0,best:0,t:0});
-  b.textContent='Progress erased';setTimeout(()=>b.textContent='Reset my progress',1500);
+  b.textContent='Progress erased';setTimeout(()=>b.textContent='Reset note mastery',1500);
   Object.assign(TS,{ok:0,n:0,streak:0,best:0});go()});
 
 $('bcopy').addEventListener('click',()=>{
-  const txt=JSON.stringify({app:'fretboard-trainer',v:1,saved:new Date().toISOString(),settings:TD?TD.saved:S,stats:ST,today:TDY,games:GB,tabs:TBS,lessons:{done:LS.done,cur:LS.cur}});
+  const txt=JSON.stringify({app:'fretboard-trainer',v:1,saved:new Date().toISOString(),settings:TD?TD.saved:S,stats:ST,today:TDY,games:GB,tabs:TBS,lessons:{done:LS.done,cur:LS.cur},studio:StudioPlus.backup()});
   $('btext').value=txt;
   const done=()=>{$('bmsg').textContent='Copied. Paste it into Notes or a message to yourself to keep it safe.'};
   try{navigator.clipboard.writeText(txt).then(done,()=>{$('btext').select();$('bmsg').textContent='Copy the text in the box above and keep it somewhere safe.'})}
@@ -3542,6 +3545,7 @@ $('brest').addEventListener('click',()=>{
     if(g.minute&&typeof g.minute==='object'){for(const [k,v] of Object.entries(g.minute))if(/^[A-Za-z0-9#-]{1,20}$/.test(k)&&I(v))GB.minute[k]=v}if(I(g.crBest)&&g.crBest<=6)GB.crBest=g.crBest;save('fbt-games',GB)}
   if(d.tabs&&typeof d.tabs==='object'){const nt=tbClean(d.tabs);if(nt.list.length){const have=new Set(TBS.list.map(x=>x.id));nt.list.forEach(x=>{if(!have.has(x.id))TBS.list.push(x)});TBS.list=TBS.list.slice(0,100);if(!TBS.cur)TBS.cur=TBS.list[0].id;tbSave()}}
   if(d.lessons&&typeof d.lessons==='object'&&d.lessons.done&&typeof d.lessons.done==='object'){for(const k of Object.keys(d.lessons.done))if(LSN.some(l=>l.id===k))LS.done[k]=1;lsSave()}
+  if(d.studio)StudioPlus.restore(d.studio);
   $('bmsg').textContent=`Restored ${Object.keys(clean).length} practice records.`;$('btext').value='';
   syncSettings();go();
 });
@@ -3598,7 +3602,7 @@ function studioRefresh(){
  $('studio-explore-list').innerHTML=studioGroup('Fretboard library',[['map','notes'],['map','scale'],['map','shapes'],['map','build'],...(isGtr()?[['map','short'],['map','caged'],['map','triads']]:[]),['map','keys']])+studioGroup('Music theory',['rules','theory','key']);
  $('studio-practice-list').innerHTML=studioGroup('Guided learning',['today','lessons'])+studioGroup('Fretboard drills',['name','find','steps','read','tempo'])+studioGroup('Play & create',['guitar',...(isGtr()?['solos']:[]),'tabs'])+studioGroup('Rhythm & ear',['chords','games']);
  $('studio-tools-list').innerHTML=studioGroup('On your instrument',['tuner','metro'])+studioGroup('Studio reference',['key','tabs','guide']);
- $('studio-progress-list').innerHTML=studioGroup('Review your skills',[['map','progress'],'lessons','today'],true);
+ $('studio-progress-list').innerHTML=studioGroup('Review your skills',[['map','progress'],'lessons','today'],true);StudioPlus.refresh();
 }
 function studioNavActive(page){document.querySelectorAll('.studio-bottom button').forEach(b=>{if(b.dataset.studioPage===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
 function studioSyncWork(){
@@ -3608,11 +3612,11 @@ function studioSyncWork(){
  const opts=views.map(b=>`<option value="${b.dataset.v}">${b.textContent}</option>`).join('');
  if(picker.dataset.opts!==opts){picker.innerHTML=opts;picker.dataset.opts=opts}picker.value=S.mp.show;
  $('studio-work-title').textContent=studioTitle(S.mode);
- $('studio-inst').textContent=IN().n;
+ $('studio-inst').textContent=IN().n;StudioPlus.sync();
  if(document.body.dataset.stage==='work'){studioReturn=studioRoute(S.mode);studioNavActive(studioReturn);if(!TD){studioLast={mode:S.mode,view:S.mode==='map'?S.mp.show:undefined};save('fbt-studio-last',studioLast)}}
 }
 function studioEnterWork(m){
- document.body.dataset.stage='work';$('helpcard').hidden=true;$('helpbtn').setAttribute('aria-expanded','false');
+ document.body.dataset.stage='work';StudioPlus.focus(false);$('helpcard').hidden=true;$('helpbtn').setAttribute('aria-expanded','false');
  studioReturn=studioRoute(m);studioNavActive(studioReturn);studioLastStage='work';
 }
 function studioPause(){
@@ -3623,19 +3627,19 @@ function studioShow(page){
  const stage=document.body.dataset.stage;
  if(page==='settings'){studioOpenSettings();return}
  if(stage==='work'&&!studioPause())return;
- document.body.dataset.stage=page;studioLastStage=page;studioRefresh();studioNavActive(page);window.scrollTo(0,0);
+ document.body.dataset.stage=page;StudioPlus.focus(false);studioLastStage=page;studioRefresh();studioNavActive(page);window.scrollTo(0,0);
 }
 function studioOpenSettings(){
  // Keep the current working tool visible to the engine while pausing the actual session.
  if(document.body.dataset.stage==='work'&&!studioPause())return;
- if(document.body.dataset.stage!=='settings')studioLastStage=document.body.dataset.stage;document.body.dataset.stage='settings';$('set').open=true;
+ if(document.body.dataset.stage!=='settings')studioLastStage=document.body.dataset.stage;document.body.dataset.stage='settings';StudioPlus.focus(false);$('set').open=true;
  studioNavActive('tools');window.scrollTo(0,0);
 }
 function studioLaunch(m,view){
  if(!STUDIO_MODES[m])return;
  if(TD&&m!==S.mode&&!confirm('End this guided practice session?'))return;
  if(view)S.mp.show=view;else if(m==='map'&&S.mp.show==='progress')S.mp.show='scale';
- setMode(m);window.scrollTo(0,0);
+ setMode(m);if(m!=='name')window.scrollTo(0,0);
 }
 function studioInit(){
  $('studio-mapselect').addEventListener('change',e=>{const b=document.querySelector('#mshow button[data-v="'+e.target.value+'"]');if(b)b.click()});
@@ -3650,6 +3654,15 @@ function studioInit(){
 }
 
 syncSettings();go();studioInit();
+StudioPlus.init({
+ isGtr, instId:()=>S.inst, instName:()=>IN().n, draw,
+ tile:studioTile,toolInfo:(m,v)=>v?STUDIO_MAP[v]:STUDIO_MODES[m],
+ currentKey:()=>S.mode==='map'?'map:'+S.mp.show:S.mode,
+ switchInstrument(id){if(!Object.hasOwn(INSTS,id))return false;if(id===S.inst)return true;
+ if(TD){if(!confirm('Switch instrument and end this guided session?'))return false;tdEnd(false)}
+ setInst(id);studioRefresh();return true}
+});
+
 }
 </script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
